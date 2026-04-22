@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>P-Pharm — Повідомлення</title>
+  <link rel="icon" href="/img/483462.png">
+  <link rel="stylesheet" href="/scss/main.css">
+</head>
+<body>
+
+  <!-- Твій хедер: можеш скопіювати з index.html, але важливо щоб "Форум" вів сюди -->
+  <header class="site-header">
+    <nav class="nav-left">
+      <a href="messages.html">Форум</a>
+      <a href="index.html">Головна</a>
+      <a href="pharmacies.html">Аптеки</a>
+      <a href="#">Контакти</a>
+    </nav>
+
+    <button class="burger-btn" aria-label="Меню">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </header>
+
+  <!-- ===== FORUM LIST ===== -->
+<section class="forum-list-wrap">
+  <div class="forum-hero">
+    <h1>P-PsyForum</h1>
+    <p class="muted">Спільнота користувачів які діляться реальним досвідом використання різноманітних психіатричних препаратів.</p>
+  </div>
+
+  <!-- ПУСТИЙ КОНТЕЙНЕР: сюди підвантажуються пости -->
+  <section id="forumList" class="forum-list"></section>
+
+  <!-- FAB: створити пост -->
+  <button id="openCompose" class="fab" aria-label="Створити допис">＋</button>
+
+  <!-- Compose modal (створити пост) -->
+  <div id="composeModal" class="modal" hidden aria-hidden="true" role="dialog">
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-panel">
+      <button class="compose-close" data-close aria-label="Закрити">✕</button>
+      <h3 class="modal-title">Створити новий допис</h3>
+
+      <form id="composeForm" class="compose-form">
+        <label class="field">
+          <span class="field-label">Тема</span>
+          <input name="subject" type="text" required placeholder="Тема повідомлення">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Текст</span>
+          <textarea name="body" rows="8" required placeholder="Опиши проблему або питання..."></textarea>
+        </label>
+
+        <label class="checkbox inline">
+          <input type="checkbox" name="anonymous">
+          <span>Анонімно</span>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Опублікувати</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+  <script src="main.js"></script>
+  <script src="posts.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+/* --- Анімації появи елементів --- */
+.animate-title {
+    opacity: 0;
+    transform: translateY(-50px);
+    animation: slideInTitle 1s forwards;
+    animation-delay: 0.3s;
+}
+
+.animate-subtitle {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideInSubtitle 1s forwards;
+    animation-delay: 0.8s;
+}
+
+.animate-up {
+    animation: upFade 0.7s ease both;
+}
+
+.animate-fade {
+    animation: fadeIn 0.8s ease both;
+}
+
+.appear-from-top {
+    opacity: 0;
+    animation: fadeInSlide 0.5s ease-out forwards;
+}
+
+/* Keyframes */
+@keyframes slideInTitle {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInSubtitle {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes imgSlideIn {
+    to { opacity: 1; transform: translateX(0) scale(1); }
+    from { opacity: 0; transform: translateX(40px) scale(0.98); }
+}
+
+@keyframes imgSlideInRight {
+    from { opacity: 0; transform: translateX(-40px) scale(0.98); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes textSlideIn {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(-30px); }
+}
+
+@keyframes descSlideIn {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes ctaTitleIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes ctaButtonsIn { to { opacity: 1; transform: translateY(0); } }
+
+@keyframes modalIn { to { transform: translateY(0); opacity: 1; } }
+
+@keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0) scaleX(1); } }
+
+@keyframes upFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

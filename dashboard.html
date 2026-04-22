@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>P-Pharm — Дашборд</title>
+  <link rel="icon" href="/img/483462.png">
+  <link rel="stylesheet" href="/scss/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-left">
+      <a href="messages.html">Форум</a>
+      <a href="index.html">Головна</a>
+      <a href="pharmacies.html">Аптеки</a>
+      <a href="dashboard.html" aria-current="page">Дашборд</a> 
+    </nav>
+    <button class="burger-btn" aria-label="Меню">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </header>
+
+  <main class="dashboard-page">
+    <section class="dashboard-hero">
+      <h1>Статистика Користувача Форуму</h1>
+      <p class="muted">Ваша особиста статистика на форумі P-PsyForum. Дані оновлюються в реальному часі.</p>
+    </section>
+
+    <div id="react-dashboard-root" class="dashboard-container">
+      <p>Завантаження дашборда...</p>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  
+  <script src="main.js"></script> 
+  
+  <script src="dashboard.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/img/483462.png">
+    <title>P-PsyForum</title>
+    <link href="/scss/main.css" rel="stylesheet" />
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="nav-left">
+        <a href="messages.html">Форум</a>
+        <a href="pharmacies.html">Аптеки</a>
+        <a href="dashboard.html">Статистика</a>
+        <a href="#">Контакти</a>
+    </nav>
+
+    <button class="burger-btn">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+</header>
+<section class="hero">
+    <img src="/img/1370.jpg" alt="Привітальна картинка" class="hero-img">
+
+    <div class="hero-content">
+        <h1 class="hero-title animate-title">P-Pharm Forum</h1>
+
+        <div class="hero-divider"></div>
+
+        <p class="hero-subtitle animate-subtitle">
+            Онлайн-спільнота, де користувачі можуть обмінюються своїм досвідом, знаннями та порадами
+            щодо використання різноманітних психіатричних препаратів.
+        </p>
+    </div>
+</section>
+
+<!-- INFO SECTION -->
+<section class="info-section">
+  <div class="info-inner">
+    <!-- ITEM 1 -->
+    <article class="info-item">
+      <div class="info-image-wrap">
+        <img src="/img/iStock-1279827640-min-removebg-preview.png" alt="Форум" class="info-image">
+      </div>
+      <div class="info-text">
+        <h3 class="info-title animate-info-title">Форум — спілкування та підтримка</h3>
+        <div class="info-divider"></div>
+        <p class="info-desc animate-info-desc">
+          Платформа для обміну досвідом: теми, треди, питання і відповіді від спільноти.
+          Тут можна ставити свої питання, ділитися відгуками на конкертні препарати 
+          та знаходити людей з подібним досвідом використання.
+        </p>
+      </div>
+    </article>
+
+    <!-- ITEM 2 -->
+    <article class="info-item">
+      <div class="info-image-wrap">
+        <img src="/img/Pills-PNG-Photo.png" alt="Препарати" class="info-image">
+      </div>
+      <div class="info-text">
+        <h3 class="info-title animate-info-title">Зручний збір статистики</h3>
+        <div class="info-divider"></div>
+        <p class="info-desc animate-info-desc">
+          Можливість в один клік дізнатись та подивитись основну інформацію про себе: особисту інформацію, свої повідомлення та іншу стастистику.
+          Швидкий доступ до свого профіля із зрозумілим для користувача інтерфейсом.
+        </p>
+      </div>
+    </article>
+
+    <!-- ITEM 3 -->
+    <article class="info-item">
+      <div class="info-image-wrap">
+        <img src="/img/12GpIkbEsTFNu.png" alt="Аптеки та надійність" class="info-image">
+      </div>
+      <div class="info-text">
+        <h3 class="info-title animate-info-title">Посилання на українські аптеки</h3>
+        <div class="info-divider"></div>
+        <p class="info-desc animate-info-desc">
+          Швидкі переходи на сайти різноманітних українських аптек для перевірки наявності та цін.
+          Надійність і зручність — усе у доступі в кілька кліків.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== CTA SECTION ========== -->
+<section class="cta-section" aria-labelledby="ctaTitle">
+
+  <!-- фонова картинка -->
+  <img src="/img/110148.jpg" alt="" class="cta-bg" />
+
+  <div class="cta-content">
+    <h2 id="ctaTitle" class="cta-title">Реєстрація</h2>
+    <div class="cta-divider"></div>
+
+    <div class="cta-buttons" id="ctaButtons">
+      <button class="btn btn-primary" id="openLogin" type="button">Увійти</button>
+      <button class="btn btn-ghost transparent-btn" id="openRegister" type="button">Зареєструватися</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MODAL: LOGIN ========== -->
+<div class="modal" id="modalLogin" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-panel" role="document">
+    <button class="modal-close" data-close aria-label="Закрити">✕</button>
+    <h3 id="loginTitle" class="modal-title">ВХІД</h3>
+    <form class="modal-form" id="formLogin">
+      <label class="field">
+        <span class="field-label">Email</span>
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+      <label class="field">
+        <span class="field-label">Пароль</span>
+        <input type="password" name="password" required placeholder="Ваш пароль">
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" name="remember">
+        <span>Запам'ятати мене</span>
+      </label>
+      <button class="btn btn-primary modal-submit" type="submit">Увійти</button>
+    </form>
+  </div>
+</div>
+
+<!-- ========== MODAL: REGISTER ========== -->
+<div class="modal" id="modalRegister" role="dialog" aria-modal="true" aria-labelledby="registerTitle" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-panel" role="document">
+    <button class="modal-close" data-close aria-label="Закрити">✕</button>
+    <h3 id="registerTitle" class="modal-title">РЕЄСТРАЦІЯ</h3>
+    <form class="modal-form" id="formRegister">
+      <label class="field">
+        <span class="field-label">Ім'я та Прізвище</span>
+        <input type="text" name="fullname" required placeholder="Ім'я Прізвище">
+      </label>
+      <label class="field">
+        <span class="field-label">Дата народження</span>
+        <input type="text" name="bday" placeholder="ДД/ММ/РРРР" pattern="\d{2}/\d{2}/\d{4}">
+      </label>
+      <label class="field">
+        <span class="field-label">Email</span>
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+      <label class="field">
+        <span class="field-label">Пароль</span>
+        <input type="password" name="password" required placeholder="Придумайте пароль">
+      </label>
+      <button class="btn btn-primary modal-submit" type="submit">Зареєструватися</button>
+    </form>
+  </div>
+</div>
+
+<!-- FLOATING ACTION BUTTON -->
+<button class="fab" id="openCompose" aria-label="Новий допис">
+  <span class="fab-icon">+</span>
+</button>
+
+<!-- MODAL: Compose -->
+<div class="compose-modal" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="composeTitle" hidden>
+  <div class="compose-overlay" data-close></div>
+
+  <div class="compose-panel" role="document" aria-describedby="composeDesc">
+    <button class="compose-close" data-close aria-label="Закрити">✕</button>
+
+    <h3 id="composeTitle" class="compose-title">Новий допис</h3>
+    <p id="composeDesc" class="visually-hidden">Форма для створення нового повідомлення на форумі.</p>
+
+    <form id="composeForm" class="compose-form">
+      <label class="compose-field">
+        <span class="compose-label">Тема</span>
+        <input type="text" name="subject" placeholder="Коротка тема" required />
+      </label>
+
+      <label class="compose-field">
+        <span class="compose-label">Текст повідомлення</span>
+        <textarea name="body" rows="8" placeholder="Введіть текст допису..." required></textarea>
+      </label>
+
+      <label class="compose-checkbox">
+        <input type="checkbox" name="anonymous" />
+        <span>Анонімно</span>
+      </label>
+
+      <div class="compose-actions">
+        <button class="btn btn-primary compose-submit" type="submit">Відправити</button>
+      </div>
+    </form>
+  </div>
+</div>
+<section class="latest-posts">
+  <div class="lp-title animate-up">Актуальні повідомлення форуму</div>
+  <div class="lp-subtitle animate-up">Нещодавні питання та ситуації, які обговорюють користувачі нашої спільноти</div>
+
+  <div class="lp-list">
+
+    <!-- ITEM 1 -->
+    <div class="lp-item animate-fade">
+      <img src="/img/3177440.png" alt="avatar" class="lp-avatar" />
+      <div class="lp-content">
+        <h3 class="lp-topic">Часті панічні атаки вночі</h3>
+        <div class="lp-meta">Ірина · 2 години тому</div>
+        <p class="lp-text">
+          Уже декілька тижнів відчуваю сильну тривогу перед сном. Серце починає сильно битися, важко дихати.
+          Можливо хтось стикався з таким і знає, що робити?
+        </p>
+        <a href="messages.html" class="lp-link">Перейти на форум →</a>
+      </div>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="lp-item animate-fade">
+      <img src="/img/3177440.png" alt="avatar" class="lp-avatar" />
+      <div class="lp-content">
+        <h3 class="lp-topic">Проблеми із самооцінкою</h3>
+        <div class="lp-meta">Анонім · 5 годин тому</div>
+        <p class="lp-text">
+          Останнім часом відчуваю, що не можу нічого довести до кінця. Постійно порівнюю себе з іншими.
+          Як перестати це робити?
+        </p>
+        <a href="messages.html" class="lp-link">Перейти на форум →</a>
+      </div>
+    </div>
+
+    <!-- ITEM 3 -->
+    <div class="lp-item animate-fade">
+      <img src="/img/3177440.png" alt="avatar" class="lp-avatar" />
+      <div class="lp-content">
+        <h3 class="lp-topic">Відчуття виснаження після роботи</h3>
+        <div class="lp-meta">Максим · вчора</div>
+        <p class="lp-text">
+          Працюю по 10 годин на день. Навіть у вихідні прокидаюся з відчуттям втоми. Може є спосіб відновлюватись швидше?
+        </p>
+        <a href="messages.html" class="lp-link">Перейти на форум →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script src="main.js"></script>
+<noscript><p>dude</p></noscript>
+
+</body>
+</html>
