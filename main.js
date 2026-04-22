@@ -1,5 +1,3 @@
-// main.js — НАДІЙНИЙ КОНТРОЛЕР МОДАЛІВ (ОБ'ЄДНАНО З FAB)
-
 (function () {
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from((ctx || document).querySelectorAll(sel));
