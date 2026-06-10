@@ -1,12 +1,97 @@
 :root {
-    --blue: #3678bd;
+    /* === Brand: deep navy + electric blue === */
+    --blue-50:  #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --blue-300: #93c5fd;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
+
+    --sky-300: #7dd3fc;
+    --sky-400: #38bdf8;
+    --sky-500: #0ea5e9;
+
+    --primary:        var(--blue-500);
+    --primary-hover:  var(--blue-400);
+    --primary-strong: var(--blue-600);
+    --primary-light:  var(--blue-300);
+    --accent:         var(--sky-400);
+
     --white: #ffffff;
-    --background-start: #e3f2fd;
-    --background-end: #bbdefb;
-    --post-bg: #ffffff;
-    --reply-bg: #f0f0f0;
-    --text-color: #333;
-    --border-color: #ddd;
-    --link-color: #007bff;
-    --hover-color: #0056b3;
+    --black: #04060f;
+
+    /* Backgrounds — layered deep navy */
+    --bg-0: #03060f;   /* deepest */
+    --bg-1: #060b1d;
+    --bg-2: #0a1430;
+    --bg-3: #101e44;
+    --background-start: var(--bg-0);
+    --background-mid:   var(--bg-2);
+    --background-end:   var(--bg-1);
+
+    --surface:         rgba(96, 165, 250, 0.05);
+    --surface-hover:   rgba(96, 165, 250, 0.09);
+    --surface-strong:  rgba(96, 165, 250, 0.12);
+    --post-bg:         rgba(96, 165, 250, 0.05);
+    --reply-bg:        rgba(96, 165, 250, 0.035);
+
+    /* Text */
+    --text-color:     #e6edff;
+    --text-secondary: #c4cfe8;
+    --text-muted:     #94a3c4;
+    --text-dim:       #6f7ea6;
+
+    --border-color:        rgba(96, 165, 250, 0.12);
+    --border-color-strong: rgba(96, 165, 250, 0.22);
+
+    --link-color:  #93c5fd;
+    --hover-color: #bfdbfe;
+
+    /* Signature gradients — pure blue family */
+    --primary-gradient:   linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    --primary-gradient-h: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+    --accent-gradient:    linear-gradient(135deg, #38bdf8 0%, #3b82f6 60%, #1d4ed8 100%);
+    --hero-gradient:      linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 35%, #3b82f6 70%, #38bdf8 100%);
+    --text-gradient:      linear-gradient(135deg, #ffffff 0%, #bfdbfe 50%, #60a5fa 100%);
+    --text-gradient-blue: linear-gradient(135deg, #93c5fd 0%, #60a5fa 50%, #38bdf8 100%);
+    --bg-gradient:        linear-gradient(180deg, #03060f 0%, #060b1d 40%, #08122e 100%);
+    --card-gradient:      linear-gradient(135deg, rgba(59,130,246,0.14) 0%, rgba(29,78,216,0.06) 100%);
+
+    /* Glassmorphism (blue-tinted) */
+    --glass-bg:            rgba(96, 165, 250, 0.045);
+    --glass-bg-strong:     rgba(96, 165, 250, 0.08);
+    --glass-border:        rgba(96, 165, 250, 0.14);
+    --glass-border-strong: rgba(96, 165, 250, 0.28);
+    --glass-shadow:        0 8px 32px rgba(2, 8, 28, 0.55);
+    --glass-shadow-lg:     0 24px 60px rgba(2, 8, 28, 0.65);
+    --glass-glow:          0 0 48px rgba(59, 130, 246, 0.18);
+    --glass-glow-strong:   0 0 64px rgba(59, 130, 246, 0.32);
+
+    /* Header */
+    --header-bg:          rgba(4, 9, 26, 0.78);
+    --header-text:        #c4cfe8;
+    --header-hover-bg:    rgba(59, 130, 246, 0.14);
+    --header-hover-text:  #bfdbfe;
+    --header-active-bg:   linear-gradient(135deg, rgba(59,130,246,0.22) 0%, rgba(29,78,216,0.16) 100%);
+
+    /* Status / utility colours */
+    --danger:        #f87171;
+    --danger-bg:     rgba(248, 113, 113, 0.08);
+    --danger-border: rgba(248, 113, 113, 0.25);
+    --success:       #34d399;
+
+    /* Motion */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Radii */
+    --radius-sm:   8px;
+    --radius-md:   14px;
+    --radius-lg:   22px;
+    --radius-xl:   28px;
+    --radius-pill: 999px;
 }

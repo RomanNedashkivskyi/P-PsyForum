@@ -1,112 +1,154 @@
-/* Загальні кнопки */
+/* === Buttons === */
 .btn {
-    min-width: 220px;
-    padding: 12px 26px;
-    font-size: 18px;
-    border-radius: 8px;
+    min-width: 200px;
+    padding: 14px 28px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
     cursor: pointer;
-    transition: all .28s cubic-bezier(.2,.9,.2,1);
+    transition: var(--transition-smooth);
     box-sizing: border-box;
-    border: 2px solid transparent;
+    border: none;
     outline: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.3px;
 
     &.small {
         min-width: auto;
-        padding: 6px 10px;
-        font-size: 14px;
-        border-radius: 8px;
+        padding: 8px 18px;
+        font-size: 13px;
     }
-    
-    &:focus {
-        outline: 3px solid rgba(54,120,189,0.18);
-        outline-offset: 2px;
+
+    &:focus-visible {
+        outline: 2px solid var(--blue-300);
+        outline-offset: 3px;
     }
 }
 
 .btn-primary {
-    background: var(--blue);
+    background: var(--primary-gradient);
+    background-size: 200% auto;
     color: var(--white);
-    border-color: rgba(255,255,255,0.95);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    box-shadow:
+        0 10px 30px rgba(29, 78, 216, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+    /* Shimmer overlay */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        left: -100%;
+        background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+        transition: left 0.6s ease;
+    }
 
     &:hover {
-        background: transparent;
-        color: var(--blue);
-        border-color: rgba(54,120,189,0.95);
-        box-shadow: none;
         transform: translateY(-3px);
+        box-shadow:
+            0 16px 40px rgba(59, 130, 246, 0.55),
+            inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        background-position: right center;
+
+        &::before { left: 100%; }
+    }
+
+    &:active {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(29, 78, 216, 0.4);
     }
 }
 
-.btn-ghost {
-    background: transparent;
-    color: var(--blue);
-    border: 2px solid rgba(54,120,189,0.95);
-    box-shadow: none;
+.btn-ghost,
+.transparent-btn {
+    background: rgba(96, 165, 250, 0.06);
+    color: var(--text-color);
+    border: 1px solid var(--glass-border-strong);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 
     &:hover {
-        background: var(--blue);
-        color: #ffffff;
-        border-color: rgba(255,255,255,0.95);
-        box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-        transform: translateY(-3px);
+        background: rgba(96, 165, 250, 0.12);
+        border-color: rgba(96, 165, 250, 0.45);
+        color: var(--white);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(2, 8, 28, 0.4);
     }
+
+    &:active { transform: translateY(0); }
 }
 
 .text-btn {
     background: none;
     border: none;
-    color: var(--blue);
+    color: var(--link-color);
     padding: 0;
     cursor: pointer;
-    text-decoration: underline;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+
+    &:hover {
+        color: var(--hover-color);
+        text-decoration: underline;
+    }
 }
 
-/* FAB (Floating Action Button) */
+/* === Floating Action Button === */
 .fab {
     position: fixed;
-    right: 18px;
-    bottom: 18px;
+    right: 28px;
+    bottom: 28px;
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: var(--blue);
+    background: var(--accent-gradient);
+    background-size: 200% auto;
     color: var(--white);
-    border: none;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 10px 32px rgba(29, 78, 216, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 32px;
+    font-size: 28px;
     line-height: 1;
     cursor: pointer;
-    transition: background 0.25s ease, color 0.25s ease, transform 0.12s ease;
+    transition: var(--transition-smooth);
     z-index: 1200;
+    animation: pulseGlow 3.2s ease-in-out infinite;
 
     .fab-icon {
         display: block;
-        transform: translateY(-2px);
-        font-weight: 700;
+        transform: translateY(-1px);
+        font-weight: 600;
     }
 
     &:hover {
-        background: #ffffff;
-        color: var(--blue);
-        transform: translateY(-4px);
-        box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+        transform: translateY(-4px) scale(1.08);
+        box-shadow:
+            0 18px 44px rgba(59, 130, 246, 0.65),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        animation: none;
+        background-position: right center;
     }
 
-    &:active {
-        transform: translateY(-2px) scale(0.99);
-    }
+    &:active { transform: translateY(-1px) scale(0.97); }
 
-    &:focus {
-        outline: 3px solid rgba(54,120,189,0.18);
-        outline-offset: 2px;
+    &:focus-visible {
+        outline: 2px solid var(--blue-300);
+        outline-offset: 3px;
     }
 }
 
 @media (max-width: 520px) {
-    .btn { min-width: 160px; font-size: 16px; padding: 10px 18px; }
-    .fab { right: 12px; bottom: 12px; width: 56px; height: 56px; font-size: 28px; }
+    .btn { min-width: 140px; font-size: 15px; padding: 12px 22px; }
+    .fab { right: 18px; bottom: 18px; width: 56px; height: 56px; font-size: 24px; }
 }

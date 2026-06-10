@@ -15,7 +15,7 @@
         
         return `
             <div class="reply-item">
-                <img class="avatar reply-avatar" src="/img/3177440.png" alt="avatar">
+                <img class="avatar reply-avatar" src="img/3177440.png" alt="avatar">
                 <div class="reply-content-wrap">
                     <strong>${esc(authorUsername)}</strong> 
                     · <span class="reply-time">${time}</span>
@@ -40,7 +40,7 @@
         el.dataset.postId = post.id;
         
         el.innerHTML = `
-        <img class="avatar" src="/img/3177440.png" alt="avatar">
+        <img class="avatar" src="img/3177440.png" alt="avatar">
         <div class="post-content">
             <div class="post-head">
             <strong class="post-author">${esc(author)}</strong>

@@ -1,144 +1,242 @@
-.pharm-page { padding: 90px 20px 80px; max-width: 1200px; margin: 0 auto; }
+.pharm-page {
+    padding: 32px 24px 96px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
 
 .pharm-hero {
-    padding: 100px 20px 40px; 
-    margin-top: 65px; 
+    padding: 64px 28px;
     text-align: center;
-    color: #ffffff;
-    background: linear-gradient(135deg, #74b9ff 0%, var(--blue) 100%);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    margin-bottom: 28px;
+    background: linear-gradient(180deg, rgba(16, 30, 68, 0.6) 0%, rgba(8, 18, 46, 0.5) 100%);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid var(--glass-border-strong);
+    border-radius: var(--radius-xl);
+    box-shadow:
+        var(--glass-shadow-lg),
+        var(--glass-glow-strong);
+    margin-bottom: 56px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -55%;
+        left: -55%;
+        width: 210%;
+        height: 210%;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 55%);
+        pointer-events: none;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.55) 50%, transparent 100%);
+    }
 }
 
 .pharm-title {
-    font-size: 2.5rem;
-    margin-bottom: 5px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
     margin: 0;
-    font-weight: 700;
-    font-family: 'Poppins', sans-serif;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff 25%, #93c5fd 80%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     opacity: 0;
     transform: translateY(-20px);
-    animation: fadeInUp .9s .1s forwards;
+    animation: fadeInUp 0.8s 0.1s forwards;
+    position: relative;
 }
 
 .pharm-subtitle {
-    font-size: 1.1rem;
-    max-width: 700px;
-    margin: 10px auto 0;
+    font-size: 16px;
+    max-width: 720px;
+    margin: 14px auto 0;
+    color: var(--text-secondary);
+    line-height: 1.7;
     opacity: 0;
     transform: translateY(10px);
-    animation: fadeInUp .9s .3s forwards;
+    animation: fadeInUp 0.8s 0.3s forwards;
+    position: relative;
 }
 
 .pharm-divider {
-    width: 80px;
+    width: 64px;
     height: 3px;
-    background: #ffffff;
-    margin: 15px auto;
-    border-radius: 2px;
+    background: var(--accent-gradient);
+    margin: 18px auto;
+    border-radius: 1.5px;
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.55);
     opacity: 0;
-    transform: scaleX(.9);
-    animation: fadeInUp .9s .2s forwards;
+    transform: scaleX(0.9);
+    animation: fadeInUp 0.8s 0.2s forwards;
+    position: relative;
 }
 
 .pharm-cards {
     max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 20px;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 26px;
 }
 
 .pharm-card {
-    background: var(--white);
-    border: 1px solid #e0e0e0;
-    border-radius: 10px;
-    padding: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 34px 26px;
     text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: var(--transition-smooth);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    transform: translateY(18px);
+    gap: 18px;
+    transform: translateY(20px);
     opacity: 0;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
 
-    &:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--card-gradient);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
     }
 
-    &:nth-child(1){ animation: cardIn .7s .18s forwards; }
-    &:nth-child(2){ animation: cardIn .7s .26s forwards; }
-    &:nth-child(3){ animation: cardIn .7s .34s forwards; }
-    &:nth-child(4){ animation: cardIn .7s .42s forwards; }
-    &:nth-child(5){ animation: cardIn .7s .50s forwards; }
-    &:nth-child(6){ animation: cardIn .7s .58s forwards; }
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.55) 50%, transparent 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow:
+            0 24px 60px rgba(2, 8, 28, 0.6),
+            var(--glass-glow);
+        border-color: var(--glass-border-strong);
+
+        &::before, &::after { opacity: 1; }
+    }
+
+    &:nth-child(1) { animation: cardIn 0.7s 0.18s forwards; }
+    &:nth-child(2) { animation: cardIn 0.7s 0.26s forwards; }
+    &:nth-child(3) { animation: cardIn 0.7s 0.34s forwards; }
+    &:nth-child(4) { animation: cardIn 0.7s 0.42s forwards; }
+    &:nth-child(5) { animation: cardIn 0.7s 0.50s forwards; }
+    &:nth-child(6) { animation: cardIn 0.7s 0.58s forwards; }
+    &:nth-child(7) { animation: cardIn 0.7s 0.66s forwards; }
 }
 
 .pharm-logo-wrap {
-    height: 80px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 15px;
-    background: linear-gradient(180deg, rgba(240,248,255,0.6), rgba(255,255,255,0.9));
-    padding: 6px;
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 14px;
+    border-radius: var(--radius-lg);
     width: 96px;
     height: 96px;
+    box-shadow:
+        0 8px 24px rgba(2, 8, 28, 0.45),
+        0 0 0 1px rgba(96, 165, 250, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--glass-border);
+    position: relative;
 }
 
 .pharm-logo {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    width: 80px; height: 80px;
 }
 
 .pharm-name {
-    font-size: 1.3rem;
-    color: #333;
-    margin-top: 0;
-    margin-bottom: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    color: var(--text-color);
+    margin: 0;
     font-weight: 700;
+    position: relative;
 }
 
 .pharm-desc {
-    font-size: 0.95rem;
-    color: #555;
-    margin-bottom: 20px;
-    height: auto;
-    overflow: hidden;
-    line-height: 1.45;
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0;
+    position: relative;
 }
 
 .pharm-cta {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: var(--blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    background: var(--primary-gradient);
+    background-size: 200% auto;
     color: var(--white);
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: var(--radius-pill);
     font-weight: 600;
-    transition: background-color 0.2s;
+    font-size: 15px;
+    transition: var(--transition-smooth);
     margin-top: auto;
-    border: 2px solid rgba(54,120,189,0.95);
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow:
+        0 8px 22px rgba(29, 78, 216, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        left: -100%;
+        background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+        transition: left 0.6s ease;
+    }
 
     &:hover {
-        background-color: #2b6aa6;
-        box-shadow: 0 8px 20px rgba(54,120,189,0.18);
-        transform: translateY(-4px);
+        transform: translateY(-2px);
+        box-shadow:
+            0 12px 32px rgba(59, 130, 246, 0.5),
+            inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        background-position: right center;
+
+        &::before { left: 100%; }
     }
 }
 
 @media (max-width: 980px) {
     .pharm-cards { grid-template-columns: repeat(2, 1fr); }
-    .pharm-page { padding: 80px 16px; }
+    .pharm-page  { padding: 24px 18px 70px; }
 }
 @media (max-width: 640px) {
     .pharm-cards { grid-template-columns: 1fr; }
-    .pharm-page { padding: 70px 12px; }
+    .pharm-page  { padding: 16px 12px 48px; }
+    .pharm-title { font-size: 32px; }
+    .pharm-hero  { padding: 44px 18px; }
 }

@@ -1,79 +1,73 @@
-/* --- Анімації появи елементів --- */
+/* === Entry animations === */
 .animate-title {
     opacity: 0;
-    transform: translateY(-50px);
-    animation: slideInTitle 1s forwards;
-    animation-delay: 0.3s;
+    transform: translateY(-40px) scale(0.98);
+    animation: heroTitleIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.2s;
 }
 
 .animate-subtitle {
     opacity: 0;
-    transform: translateY(50px);
-    animation: slideInSubtitle 1s forwards;
-    animation-delay: 0.8s;
+    transform: translateY(30px);
+    animation: heroSubtitleIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.7s;
 }
 
-.animate-up {
-    animation: upFade 0.7s ease both;
-}
-
-.animate-fade {
-    animation: fadeIn 0.8s ease both;
-}
+.animate-up   { animation: upFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade { animation: fadeIn 0.8s ease both; }
 
 .appear-from-top {
     opacity: 0;
     animation: fadeInSlide 0.5s ease-out forwards;
 }
 
-/* Keyframes */
-@keyframes slideInTitle {
-    to { opacity: 1; transform: translateY(0); }
-}
+/* === Keyframes === */
+@keyframes heroTitleIn    { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes heroSubtitleIn { to { opacity: 1; transform: translateY(0); } }
 
-@keyframes slideInSubtitle {
-    to { opacity: 1; transform: translateY(0); }
-}
+@keyframes imgSlideIn      { from { opacity: 0; transform: translateX(40px)  scale(0.96); }
+                             to   { opacity: 1; transform: translateX(0)     scale(1); } }
+@keyframes imgSlideInRight { from { opacity: 0; transform: translateX(-40px) scale(0.96); }
+                             to   { opacity: 1; transform: translateX(0)     scale(1); } }
 
-@keyframes imgSlideIn {
-    to { opacity: 1; transform: translateX(0) scale(1); }
-    from { opacity: 0; transform: translateX(40px) scale(0.98); }
-}
+@keyframes textSlideIn { from { opacity: 0; transform: translateY(-20px); }
+                         to   { opacity: 1; transform: translateY(0); } }
+@keyframes descSlideIn { from { opacity: 0; transform: translateY(15px); }
+                         to   { opacity: 1; transform: translateY(0); } }
 
-@keyframes imgSlideInRight {
-    from { opacity: 0; transform: translateX(-40px) scale(0.98); }
-    to   { opacity: 1; transform: translateX(0) scale(1); }
-}
-
-@keyframes textSlideIn {
-    to { opacity: 1; transform: translateY(0); }
-    from { opacity: 0; transform: translateY(-30px); }
-}
-
-@keyframes descSlideIn {
-    to { opacity: 1; transform: translateY(0); }
-    from { opacity: 0; transform: translateY(20px); }
-}
-
-@keyframes ctaTitleIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes ctaTitleIn   { to { opacity: 1; transform: translateY(0); } }
 @keyframes ctaButtonsIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes modalIn      { to { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes cardIn       { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp     { to { opacity: 1; transform: translateY(0) scaleX(1); } }
 
-@keyframes modalIn { to { transform: translateY(0); opacity: 1; } }
+@keyframes upFade { from { opacity: 0; transform: translateY(24px); }
+                    to   { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); }
+                    to   { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInSlide { from { opacity: 0; transform: translateY(-20px); }
+                         to   { opacity: 1; transform: translateY(0); } }
 
-@keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeInUp { to { opacity: 1; transform: translateY(0) scaleX(1); } }
-
-@keyframes upFade {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+/* Subtle shimmer for gradient text */
+@keyframes shimmer {
+    0%   { background-position:   0% center; }
+    100% { background-position: 200% center; }
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-5px); }
-    to { opacity: 1; transform: translateY(0); }
+/* Pulsing glow for CTAs (pure blue) */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 22px rgba(59, 130, 246, 0.35); }
+    50%      { box-shadow: 0 0 44px rgba(59, 130, 246, 0.55),
+                           0 0 70px rgba(56, 189, 248, 0.25); }
 }
 
-@keyframes fadeInSlide {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+@keyframes gradientRotate {
+    0%   { background-position:   0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position:   0% 50%; }
 }

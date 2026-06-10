@@ -113,14 +113,14 @@
 
   closeElems.forEach(el => {
     el.addEventListener('click', (e) => {
-      const modal = e.target.closest('.modal');
+      const modal = e.target.closest('.modal, .compose-modal');
       if (modal) closeModal(modal);
     });
   });
 
-  $$('.modal-overlay').forEach(ov => {
+  $$('.modal-overlay, .compose-overlay').forEach(ov => {
     ov.addEventListener('click', (e) => {
-      const modal = e.target.closest('.modal');
+      const modal = e.target.closest('.modal, .compose-modal');
       if (modal) closeModal(modal);
     });
   });
@@ -184,6 +184,35 @@
               alert("Помилка: " + data.message);
           }
       });
+  }
+
+  // ===========================================
+  // МОБІЛЬНЕ МЕНЮ (БУРГЕР)
+  // ===========================================
+  const burgerBtn = $('.burger-btn');
+  const siteHeader = $('.site-header');
+  
+  if (burgerBtn && siteHeader) {
+    burgerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      siteHeader.classList.toggle('mobile-open');
+    });
+
+    // Закриваємо меню при натисканні клавіші Esc
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && siteHeader.classList.contains('mobile-open')) {
+        siteHeader.classList.remove('mobile-open');
+      }
+    });
+
+    // Закриваємо меню при кліку поза його межами
+    document.addEventListener('click', (e) => {
+      if (siteHeader.classList.contains('mobile-open') && 
+          !e.target.closest('.nav-left') && 
+          !e.target.closest('.burger-btn')) {
+        siteHeader.classList.remove('mobile-open');
+      }
+    });
   }
   
 })(); 
